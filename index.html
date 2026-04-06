@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/png" href="./favicon.png" />
+    <title>На Собес</title>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <style>
+      :root {
+        --bg-1: #f4f1ff;
+        --bg-2: #f8fbff;
+        --card: rgba(255, 255, 255, 0.78);
+        --card-solid: #ffffff;
+        --text: #111827;
+        --muted: #5b6475;
+        --line: rgba(255, 255, 255, 0.65);
+        --violet: #6d4dff;
+        --violet-2: #8b5cf6;
+        --pink: #ff2f6d;
+        --pink-2: #ff4d8d;
+        --dark: #0f172a;
+        --shadow: 0 20px 70px rgba(102, 84, 197, 0.14);
+        --radius: 28px;
+        --radius-lg: 40px;
+        --max: 1200px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, Arial, Helvetica, sans-serif;
+        color: var(--text);
+        background: radial-gradient(circle at top left, rgba(255, 113, 184, 0.12), transparent 28%),
+          radial-gradient(circle at top right, rgba(124, 58, 237, 0.14), transparent 30%),
+          radial-gradient(circle at bottom center, rgba(59, 130, 246, 0.1), transparent 26%),
+          linear-gradient(135deg, var(--bg-1), var(--bg-2));
+        line-height: 1.55;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(var(--max), calc(100% - 32px));
+        margin: 0 auto;
+      }
+
+      .section {
+        padding: 84px 0;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+        color: #9d174d;
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+      }
+
+      .title {
+        margin: 18px 0 0;
+        font-size: clamp(34px, 5vw, 58px);
+        line-height: 0.98;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      .title-md {
+        margin: 18px 0 0;
+        font-size: clamp(30px, 4vw, 48px);
+        line-height: 1.04;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+      }
+
+      .subtitle {
+        max-width: 860px;
+        margin: 22px 0 0;
+        font-size: 19px;
+        color: var(--muted);
+        line-height: 1.8;
+      }
+
+      .gradient-text {
+        background: linear-gradient(90deg, var(--pink), var(--pink-2), var(--violet-2));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 28px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+      }
+
+      .card-accent {
+        color: #fff;
+        background: linear-gradient(135deg, #6d4dff 0%, #7c3aed 45%, #ff2f6d 100%);
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 24px 80px rgba(131, 74, 255, 0.28);
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 56px;
+        padding: 0 28px;
+        border-radius: 999px;
+        font-weight: 800;
+        font-size: 16px;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .btn:hover {
+        transform: translateY(-1px);
+      }
+
+      .btn-primary {
+        color: #fff;
+        background: linear-gradient(90deg, var(--pink), var(--pink-2), var(--violet));
+        box-shadow: 0 18px 40px rgba(255, 47, 109, 0.24);
+      }
+
+      .btn-light {
+        color: #9d174d;
+        background: #fff;
+      }
+
+      .tag {
+        display: inline-flex;
+        padding: 16px 20px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+      }
+
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.5);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.6);
+      }
+
+      .topbar-inner {
+        min-height: 78px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand-top {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.24em;
+        font-weight: 800;
+        color: #9d174d;
+      }
+
+      .brand-sub {
+        margin-top: 4px;
+        font-size: 12px;
+        color: #6b7280;
+      }
+
+      .nav {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: #556070;
+      }
+
+      .hero {
+        padding: 44px 0 76px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 42px;
+        align-items: center;
+      }
+
+      .hero-badge {
+        display: inline-flex;
+        padding: 18px 24px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.88);
+        border: 1px solid rgba(17, 24, 39, 0.05);
+        font-size: clamp(18px, 2.1vw, 28px);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -0.02em;
+        line-height: 1.1;
+        box-shadow: 0 8px 25px rgba(15, 23, 42, 0.06);
+      }
+
+      .hero-badge .accent-red {
+        color: var(--pink);
+      }
+
+      .hero-lead {
+        margin-top: 26px;
+        max-width: 720px;
+        padding: 24px 28px;
+        border-radius: 28px;
+        background: linear-gradient(90deg, #7c3aed, #6366f1);
+        color: #fff;
+        font-size: clamp(22px, 2.4vw, 34px);
+        line-height: 1.28;
+        font-weight: 700;
+        box-shadow: 0 24px 70px rgba(99, 102, 241, 0.22);
+      }
+
+      .hero-copy {
+        margin-top: 26px;
+        max-width: 780px;
+        font-size: 19px;
+        line-height: 1.85;
+        color: var(--muted);
+      }
+
+      .hero-actions {
+        margin-top: 28px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+        align-items: center;
+      }
+
+      .hero-note {
+        margin-top: 18px;
+        font-size: 15px;
+        color: #667085;
+        font-weight: 500;
+      }
+
+      .hero-note strong {
+        color: #9d174d;
+      }
+
+      .visual-shell {
+        position: relative;
+        border-radius: 40px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.46);
+        border: 1px solid rgba(255, 255, 255, 0.65);
+        box-shadow: 0 30px 100px rgba(109, 77, 255, 0.16);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+
+      .visual-inner {
+        min-height: 680px;
+        position: relative;
+        overflow: hidden;
+        border-radius: 30px;
+        padding: 28px;
+        background: radial-gradient(circle at 70% 30%, rgba(201, 150, 255, 0.25), transparent 18%),
+          radial-gradient(circle at 50% 10%, rgba(167, 139, 250, 0.18), transparent 20%),
+          linear-gradient(145deg, #10172b 0%, #141c39 42%, #201046 100%);
+        color: #fff;
+      }
+
+      .visual-lines,
+      .visual-lines::before,
+      .visual-lines::after {
+        position: absolute;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 50%;
+        content: '';
+      }
+
+      .visual-lines {
+        width: 540px;
+        height: 540px;
+        right: -120px;
+        top: -80px;
+      }
+
+      .visual-lines::before {
+        width: 430px;
+        height: 430px;
+        top: 54px;
+        left: 54px;
+      }
+
+      .visual-lines::after {
+        width: 320px;
+        height: 320px;
+        top: 108px;
+        left: 108px;
+      }
+
+      .visual-ui {
+        position: relative;
+        z-index: 2;
+        height: 100%;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 28px;
+      }
+
+      .visual-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 20px;
+      }
+
+      .visual-head small {
+        display: block;
+        color: rgba(244, 208, 255, 0.76);
+        text-transform: uppercase;
+        letter-spacing: 0.28em;
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      .visual-head h3 {
+        margin: 10px 0 0;
+        font-size: 28px;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .visual-chip {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        color: rgba(255, 255, 255, 0.82);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .visual-panel {
+        padding: 22px;
+        border-radius: 26px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      }
+
+      .visual-panel + .visual-panel {
+        margin-top: 14px;
+      }
+
+      .visual-panel .muted {
+        color: rgba(255, 255, 255, 0.62);
+        font-size: 14px;
+      }
+
+      .visual-panel .big {
+        margin-top: 6px;
+        font-size: 34px;
+        line-height: 1.05;
+        font-weight: 900;
+        color: #d8b4fe;
+      }
+
+      .visual-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+      }
+
+      .visual-stat {
+        padding: 20px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .visual-stat strong {
+        display: block;
+        font-size: 38px;
+        line-height: 1;
+        font-weight: 900;
+      }
+
+      .visual-foot {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 24px;
+      }
+
+      .visual-foot p {
+        max-width: 280px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.72);
+        font-size: 14px;
+        line-height: 1.75;
+      }
+
+      .robot-head {
+        position: relative;
+        width: 154px;
+        height: 154px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        background: radial-gradient(
+          circle at 50% 38%,
+          rgba(232, 215, 255, 0.96),
+          rgba(124, 58, 237, 0.42) 36%,
+          rgba(15, 23, 42, 0.08) 66%
+        );
+        box-shadow: 0 0 60px rgba(168, 85, 247, 0.38);
+        flex-shrink: 0;
+      }
+
+      .robot-eye {
+        position: absolute;
+        top: 58px;
+        width: 42px;
+        height: 16px;
+        border-radius: 999px;
+        background: #f0abfc;
+        box-shadow: 0 0 18px rgba(240, 171, 252, 0.92);
+      }
+
+      .robot-eye.left {
+        left: 30px;
+      }
+      .robot-eye.right {
+        right: 30px;
+      }
+
+      .grid-2,
+      .grid-3,
+      .grid-4 {
+        display: grid;
+        gap: 24px;
+      }
+
+      .grid-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .grid-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .card h3,
+      .card h4 {
+        margin: 0;
+        line-height: 1.25;
+      }
+
+      .card h3 {
+        font-size: 28px;
+        font-weight: 900;
+      }
+      .card h4 {
+        font-size: 24px;
+        font-weight: 800;
+      }
+
+      .card p {
+        margin: 16px 0 0;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.85;
+      }
+
+      .card-accent p,
+      .card-accent li,
+      .card-accent .soft,
+      .card-accent .label {
+        color: rgba(255, 255, 255, 0.84);
+      }
+
+      .accent-block {
+        margin-top: 28px;
+      }
+
+      .benefit-item {
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+      }
+
+      .benefit-num,
+      .step-num,
+      .trust-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        color: #fff;
+        background: linear-gradient(135deg, var(--violet), var(--pink));
+        font-weight: 900;
+      }
+
+      .benefit-num {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        font-size: 14px;
+      }
+
+      .benefit-item div:last-child {
+        color: #495468;
+        font-size: 16px;
+        line-height: 1.8;
+      }
+
+      .plan-list,
+      .clean-list {
+        margin: 18px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .plan-list li,
+      .clean-list li {
+        position: relative;
+        padding-left: 20px;
+        margin-top: 12px;
+        line-height: 1.8;
+        font-size: 15px;
+      }
+
+      .plan-list li::before,
+      .clean-list li::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 11px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--pink), var(--violet));
+      }
+
+      .card-accent .plan-list li::before {
+        background: #fff;
+      }
+
+      .plan-box {
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .plan-box.light {
+        background: #f8fafc;
+        border-color: #e5e7eb;
+      }
+
+      .label {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+        color: #a21caf;
+      }
+
+      .soft {
+        color: var(--muted);
+      }
+
+      .step-card .step-num,
+      .trust-num {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        font-size: 18px;
+        box-shadow: 0 10px 25px rgba(131, 74, 255, 0.22);
+      }
+
+      .trust-num {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        font-size: 14px;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 24px;
+      }
+
+      .faq-item {
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+        padding: 0 24px;
+      }
+
+      .faq-item summary {
+        list-style: none;
+        cursor: pointer;
+        padding: 24px 0;
+        font-size: 20px;
+        font-weight: 800;
+        position: relative;
+      }
+
+      .faq-item summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .faq-item summary::after {
+        content: '+';
+        position: absolute;
+        right: 0;
+        top: 22px;
+        font-size: 30px;
+        line-height: 1;
+        color: #c026d3;
+        transition: transform 0.2s ease;
+      }
+
+      .faq-item[open] summary::after {
+        transform: rotate(45deg);
+      }
+
+      .faq-item p {
+        margin: 0 0 24px;
+        color: var(--muted);
+        font-size: 16px;
+        line-height: 1.85;
+      }
+
+      .cta-final {
+        padding-bottom: 96px;
+      }
+
+      .cta-shell {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        padding: 42px;
+        color: #fff;
+        background: linear-gradient(140deg, #0f172a 0%, #25124d 48%, #b11d5f 100%);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 26px 120px rgba(88, 28, 135, 0.35);
+      }
+
+      .cta-shell::before,
+      .cta-shell::after {
+        content: '';
+        position: absolute;
+        width: 320px;
+        height: 320px;
+        border-radius: 50%;
+        filter: blur(70px);
+        opacity: 0.36;
+      }
+
+      .cta-shell::before {
+        left: -80px;
+        bottom: -100px;
+        background: #7c3aed;
+      }
+
+      .cta-shell::after {
+        right: -80px;
+        top: -90px;
+        background: #ff2f6d;
+      }
+
+      .cta-grid {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 30px;
+        align-items: end;
+      }
+
+      .cta-box {
+        padding: 26px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .muted-white {
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.85;
+        font-size: 18px;
+      }
+
+      .small-white {
+        color: rgba(255, 255, 255, 0.72);
+        line-height: 1.8;
+        font-size: 14px;
+      }
+
+      .popular {
+        display: inline-flex;
+        margin-left: 12px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.12);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        font-weight: 800;
+      }
+
+      @media (max-width: 1100px) {
+        .hero-grid,
+        .grid-4,
+        .grid-3,
+        .result-grid,
+        .cta-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .grid-4 > *:nth-child(n + 3) {
+          grid-column: span 1;
+        }
+      }
+
+      @media (max-width: 900px) {
+        .nav {
+          display: none;
+        }
+        .hero-grid,
+        .grid-4,
+        .grid-3,
+        .grid-2,
+        .result-grid,
+        .cta-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 70px 0;
+        }
+        .visual-inner {
+          min-height: auto;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(var(--max), calc(100% - 20px));
+        }
+        .topbar-inner {
+          min-height: 72px;
+        }
+        .hero {
+          padding: 28px 0 56px;
+        }
+        .card,
+        .cta-shell {
+          padding: 22px;
+        }
+        .hero-badge {
+          padding: 16px 18px;
+        }
+        .hero-lead {
+          padding: 20px 20px;
+        }
+        .visual-shell {
+          padding: 10px;
+        }
+        .visual-inner {
+          padding: 20px;
+        }
+        .visual-foot {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .robot-head {
+          width: 120px;
+          height: 120px;
+        }
+        .robot-eye {
+          top: 45px;
+          width: 30px;
+          height: 12px;
+        }
+        .robot-eye.left {
+          left: 24px;
+        }
+        .robot-eye.right {
+          right: 24px;
+        }
+        .cta-final {
+          padding-bottom: 60px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Yandex.Metrika counter -->
+    <script type="text/javascript">
+      ;(function (m, e, t, r, i, k, a) {
+        m[i] =
+          m[i] ||
+          function () {
+            ;(m[i].a = m[i].a || []).push(arguments)
+          }
+        m[i].l = 1 * new Date()
+        for (var j = 0; j < document.scripts.length; j++) {
+          if (document.scripts[j].src === r) {
+            return
+          }
+        }
+        ;(k = e.createElement(t)),
+          (a = e.getElementsByTagName(t)[0]),
+          (k.async = 1),
+          (k.src = r),
+          a.parentNode.insertBefore(k, a)
+      })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js?id=108411871', 'ym')
+
+      ym(108411871, 'init', {
+        ssr: true,
+        clickmap: true,
+        ecommerce: 'dataLayer',
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true
+      })
+    </script>
+    <noscript
+      ><div><img src="https://mc.yandex.ru/watch/108411871" style="position: absolute; left: -9999px" alt="" /></div
+    ></noscript>
+    <!-- /Yandex.Metrika counter -->
+    <header class="topbar" id="top">
+      <div class="container topbar-inner">
+        <div>
+          <div class="brand-top">На Собес</div>
+          <div class="brand-sub">Поиск собеседований под ключ</div>
+        </div>
+        <nav class="nav">
+          <a href="#formats">Форматы</a>
+          <a href="#process">Как работаем</a>
+          <a href="#cases">Кейсы</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a class="btn btn-primary" href="https://t.me/fast_frontend_interview_bot?start=landing_ad1" target="_blank"
+          >Получить собесы</a
+        >
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-grid">
+          <div data-aos="fade-right">
+            <div class="hero-badge" style="display: inline-flex; flex-direction: column; gap: 2px" data-aos="fade-up">
+              <div style="display: flex; gap: 10px">Много <span class="accent-red">отказов?</span></div>
+            </div>
+
+            <h1 class="title" data-aos="fade-up" data-aos-delay="100">
+              Не получаешь <span class="gradient-text">собеседования</span> во frontend?
+            </h1>
+
+            <div class="hero-lead" data-aos="fade-up" data-aos-delay="200">
+              Поможем сделать так, чтобы рынок начал считывать тебя как сильного кандидата
+            </div>
+
+            <div class="hero-copy" data-aos="fade-up" data-aos-delay="300">
+              Усиливаем резюме, упаковываем опыт, выстраиваем позиционирование и помогаем frontend-разработчикам от
+              junior до senior получать больше приглашений на интервью. Можно взять только сильную упаковку, можно —
+              сопровождение, а можно передать нам весь процесс.
+            </div>
+
+            <div class="hero-actions" data-aos="fade-up" data-aos-delay="400">
+              <a
+                class="btn btn-primary"
+                href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                target="_blank"
+                >Получить собесы</a
+              >
+              <div class="tag">3 формата работы: упаковка, сопровождение или полный поиск под ключ</div>
+            </div>
+
+            <div class="hero-note" data-aos="fade-up" data-aos-delay="500">
+              По нашей статистике клиенты получают от <strong>5 до 15 собеседований в месяц</strong> при соблюдении
+              наших рекомендаций
+            </div>
+          </div>
+
+          <div class="visual-shell" data-aos="fade-left" data-aos-delay="150">
+            <div class="visual-inner">
+              <div class="visual-lines"></div>
+              <div class="visual-ui">
+                <div class="visual-head" style="display: flex; justify-content: space-between; align-items: center">
+                  <div>
+                    <small>Найдем собеседования</small>
+                  </div>
+                  <div class="visual-chip">под ключ</div>
+                </div>
+
+                <div>
+                  <div class="visual-panel" data-aos="zoom-in" data-aos-delay="250">
+                    <div class="muted">С тобой всё ОК</div>
+                    <div class="big">В отказах виноват сломанный рынок найма</div>
+                    <br />
+                    <div class="big">Мы сделаем для тебя:</div>
+                  </div>
+                  <br />
+
+                  <div class="visual-grid">
+                    <div class="visual-stat" data-aos="zoom-in-up" data-aos-delay="350">
+                      <strong>5–15</strong>
+                      <div class="muted">собеседований в месяц при соблюдении наших рекомендаций</div>
+                    </div>
+                    <div
+                      class="visual-stat"
+                      style="background: linear-gradient(135deg, rgba(255, 47, 109, 0.16), rgba(124, 58, 237, 0.18))"
+                      data-aos="zoom-in-up"
+                      data-aos-delay="450"
+                    >
+                      <strong style="font-size: 28px">3 формата</strong>
+                      <div class="muted">под твою ситуацию</div>
+                    </div>
+                    <div class="visual-stat" data-aos="zoom-in-up" data-aos-delay="550">
+                      <div style="margin-bottom: 10px">Полное сопровождение</div>
+                      <div class="muted">C тебя - приходить на собеседования</div>
+                    </div>
+                    <div class="visual-stat" data-aos="zoom-in-up" data-aos-delay="650">
+                      <div class="muted">Оптимизированное резюме как под фильтры, так и под ИИ рекрутеров</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="visual-foot" data-aos="fade-up" data-aos-delay="500">
+                  <p>
+                    Сильная упаковка, стратегия поиска и сопровождение. Мы помогли уже <strong>100+ </strong>frontend
+                    разработчикам.
+                  </p>
+                  <div class="robot-head" data-aos="zoom-in" data-aos-delay="700">
+                    <div class="robot-eye left"></div>
+                    <div class="robot-eye right"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Почему нет интервью</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">
+            Проблема не в реальном опыте. Проблема в том, как ты выглядишь для рынка
+          </h2>
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="150">
+            На рынке найма решение часто принимается еще до первого разговора. По резюме, подаче опыта, формальным
+            фильтрам и тому, насколько понятно работодатель видит твой уровень, специализацию и ценность для роли. Все
+            усугубляется внедрением ИИ в найм.
+          </p>
+
+          <div class="grid-4" style="margin-top: 40px">
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="0">
+              <h4>Резюме не показывает твой реальный уровень</h4>
+              <p>
+                Опыт есть, но в резюме не видно глубины задач, влияния на продукт, зоны ответственности и силы твоего
+                профиля.
+              </p>
+            </div>
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="100">
+              <h4>Размытое резюме</h4>
+              <p>Если работодатель не понимает, под какие роли ты подходишь лучше всего, отклик работает слабее.</p>
+            </div>
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="200">
+              <h4>Поиск идет без стратегии</h4>
+              <p>
+                Когда нет системы, поиск быстро превращается в десятки действий, которые съедают время и не дают
+                понятного результата.
+              </p>
+            </div>
+            <div class="card" data-aos="zoom-in-up" data-aos-delay="300">
+              <h4>Никто не докручивает воронку по ходу</h4>
+              <p>
+                Поиск работы — это не одно действие, а процесс. Если его не анализировать, легко месяцами повторять одно
+                и то же без результата.
+              </p>
+            </div>
+          </div>
+
+          <div class="card card-accent accent-block" data-aos="fade-up" data-aos-delay="150">
+            <p style="margin: 0; font-size: 20px; line-height: 1.8; color: #fff">
+              Проблема не в том, что ты слабый специалист или сейчас нет работы. Проблема в том, что ты не проходишь
+              глупые фильтры и рынок не видит твою силу так, как должен.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Что мы делаем</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">
+            Помогаем frontend-разработчикам выходить на рынок сильнее и получать больше шансов на интервью
+          </h2>
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="150">
+            Мы не ограничиваемся советами “переделай резюме”. Мы пересобираем подачу опыта, помогаем понять, как лучше
+            позиционировать себя на рынке, и выстраиваем процесс поиска так, чтобы он давал результат, подстраиваясь под
+            фильтры и ИИ.
+          </p>
+
+          <div class="grid-3" style="margin-top: 40px">
+            <div class="card" data-aos="flip-left" data-aos-delay="0">
+              <h3>Упаковка</h3>
+              <p>
+                Делаем сильное резюме, усиливаем подачу опыта и даем понятную стратегию, с которой ты можешь идти в
+                поиск самостоятельно.
+              </p>
+            </div>
+            <div class="card card-accent" data-aos="flip-left" data-aos-delay="100">
+              <h3>С сопровождением</h3>
+              <p>
+                Помимо упаковки, остаемся рядом по ходу поиска: помогаем корректировать действия, разбирать отказы и не
+                терять темп.
+              </p>
+            </div>
+            <div class="card" data-aos="flip-left" data-aos-delay="200">
+              <h3>Под ключ</h3>
+              <p>
+                Берем на себя большую часть организационной рутины, чтобы ты не жил в бесконечных откликах, а получал
+                уведомления о собеседованиях.
+              </p>
+            </div>
+          </div>
+
+          <p class="subtitle" style="max-width: 900px; margin-top: 28px" data-aos="fade-up" data-aos-delay="250">
+            Можно забрать только сильную базу. Можно идти с поддержкой. А можно делегировать нам весь процесс.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Что ты получаешь</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Что меняется после начала работы с нами</h2>
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="150">
+            Наша задача — повысить количество твоих собеседований.
+          </p>
+
+          <div class="grid-2" style="margin-top: 40px">
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="0">
+              <div class="benefit-num">1</div>
+              <div>резюме, которое сильнее показывает твой уровень рынку</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="50">
+              <div class="benefit-num">2</div>
+              <div>более точное позиционирование под нужные роли</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="100">
+              <div class="benefit-num">3</div>
+              <div>понятную и сильную подачу опыта</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="150">
+              <div class="benefit-num">4</div>
+              <div>стратегию поиска</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="200">
+              <div class="benefit-num">5</div>
+              <div>меньше бессмысленных действий и отказов</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="250">
+              <div class="benefit-num">6</div>
+              <div>больше шансов дойти до интервью</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="300">
+              <div class="benefit-num">7</div>
+              <div>поддержку по ходу поиска, если нужен не только старт</div>
+            </div>
+            <div class="benefit-item" data-aos="fade-up" data-aos-delay="350">
+              <div class="benefit-num">8</div>
+              <div>возможность снять с себя значительную часть рутины в формате под ключ</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="formats">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Три формата работы</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Выбери формат под свою ситуацию</h2>
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="150">
+            Кому-то нужен сильный старт. Кому-то — поддержка по ходу поиска. А кому-то важно максимально снять с себя
+            рутину и не тащить процесс в одиночку.
+          </p>
+
+          <div class="grid-3" style="margin-top: 40px; align-items: stretch">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
+              <h3>Упаковка</h3>
+              <p>
+                Для тех, кто готов вести поиск сам, но хочет сильное резюме, ясное позиционирование и понятный план
+                действий.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  padding: 18px 20px;
+                  border-radius: 22px;
+                  background: rgba(255, 255, 255, 0.9);
+                  border: 1px solid rgba(255, 255, 255, 0.9);
+                  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+                "
+              >
+                <div class="label" style="color: #6b7280">Стоимость</div>
+                <div style="margin-top: 8px; font-size: 32px; line-height: 1.05; font-weight: 900; color: #111827">
+                  11 990 ₽
+                </div>
+                <div style="margin-top: 8px; color: #5b6475; font-size: 14px; line-height: 1.7">Единоразово</div>
+              </div>
+              <div class="label" style="margin-top: 20px">Что входит</div>
+              <ul class="plan-list">
+                <li>разбор текущей ситуации</li>
+                <li>сбор информации об опыте, проектах и целях</li>
+                <li>создание резюме под рынок</li>
+                <li>усиление подачи опыта</li>
+                <li>упаковка позиционирования</li>
+                <li>рекомендации по дальнейшим действиям</li>
+                <li>разбор причин слабого отклика</li>
+              </ul>
+              <div class="plan-box light">
+                <div class="label" style="color: #6b7280">Результат</div>
+                <div style="margin-top: 10px; line-height: 1.8">
+                  У тебя на руках сильное резюме и понятная стратегия поиска
+                </div>
+              </div>
+              <p>
+                <strong>Ты делаешь сам:</strong> Самостоятельно откликаешься, ведешь переписку и проходишь дальнейшие
+                этапы.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                target="_blank"
+                style="margin-top: 18px"
+                >Выбрать “Упаковку”</a
+              >
+            </div>
+
+            <div class="card card-accent" data-aos="fade-up" data-aos-delay="100">
+              <h3>С сопровождением <span class="popular">популярный формат</span></h3>
+              <p>
+                Для тех, кто хочет искать работу самостоятельно, но не хочет терять недели на ошибки, хаос и неясность
+                по следующим шагам.
+              </p>
+              <div
+                style="
+                  margin-top: 20px;
+                  padding: 18px 20px;
+                  border-radius: 22px;
+                  background: rgba(255, 255, 255, 0.08);
+                  border: 1px solid rgba(255, 255, 255, 0.14);
+                "
+              >
+                <div class="label" style="color: rgba(255, 255, 255, 0.72)">Стоимость</div>
+                <div style="margin-top: 8px; font-size: 32px; line-height: 1.05; font-weight: 900; color: #ffffff">
+                  14 990 ₽
+                </div>
+                <div style="margin-top: 8px; color: rgba(255, 255, 255, 0.8); font-size: 14px; line-height: 1.7">
+                  Единоразово
+                </div>
+              </div>
+              <div class="label" style="margin-top: 20px; color: rgba(255, 255, 255, 0.76)">Что входит</div>
+              <ul class="plan-list">
+                <li>всё из пакета «Упаковка»</li>
+                <li>сопровождение в чате в течение 4 недель</li>
+                <li>ответы на вопросы по ходу поиска</li>
+                <li>помощь в корректировке стратегии</li>
+                <li>разбор причин отказов</li>
+                <li>рекомендации по следующим действиям</li>
+              </ul>
+              <div class="plan-box">
+                <div class="label" style="color: rgba(255, 255, 255, 0.72)">Результат</div>
+                <div style="margin-top: 10px; line-height: 1.8">
+                  Ты не просто выходишь на рынок с сильным резюме, а ведешь поиск с поддержкой и возможностью быстро
+                  менять тактику
+                </div>
+              </div>
+              <p>
+                <strong>Ты делаешь сам:</strong> Откликаешься, ведешь коммуникацию и проходишь собеседования, но уже не
+                вслепую.
+              </p>
+              <a
+                class="btn btn-light"
+                href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                target="_blank"
+                style="margin-top: 18px"
+                >Выбрать сопровождение</a
+              >
+            </div>
+
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+              <h3>Под ключ</h3>
+              <p>Для тех, кто хочет максимально снять с себя рутину поиска и делегировать большую часть процесса.</p>
+              <div
+                style="
+                  margin-top: 20px;
+                  padding: 18px 20px;
+                  border-radius: 22px;
+                  background: rgba(255, 255, 255, 0.9);
+                  border: 1px solid rgba(255, 255, 255, 0.9);
+                  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+                "
+              >
+                <div class="label" style="color: #6b7280">Стоимость</div>
+                <div style="margin-top: 8px; font-size: 30px; line-height: 1.15; font-weight: 900; color: #111827">
+                  19 990 ₽
+                </div>
+                <div style="margin-top: 6px; color: #5b6475; font-size: 15px; line-height: 1.7">в первый месяц</div>
+                <div style="margin-top: 12px; font-size: 22px; line-height: 1.2; font-weight: 800; color: #111827">
+                  6 990 ₽/месяц
+                </div>
+                <div style="margin-top: 6px; color: #5b6475; font-size: 14px; line-height: 1.7">далее</div>
+              </div>
+              <div class="label" style="margin-top: 20px">Что входит</div>
+              <ul class="plan-list">
+                <li>всё из пакета «С сопровождением»</li>
+                <li>полное сопровождение менеджером</li>
+                <li>ведение процесса в личных сообщениях</li>
+                <li>организация выхода на рынок</li>
+                <li>сопровождение до этапа собеседований</li>
+                <li>уведомления о собеседованиях</li>
+              </ul>
+              <div class="plan-box light">
+                <div class="label" style="color: #6b7280">Результат</div>
+                <div style="margin-top: 10px; line-height: 1.8">
+                  У тебя появляется максимально делегированный процесс выхода на интервью
+                </div>
+              </div>
+              <p>
+                <strong>От тебя нужно:</strong> быть на связи; отвечать на уточняющие вопросы; приходить на
+                собеседования.
+              </p>
+              <a
+                class="btn btn-primary"
+                href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                target="_blank"
+                style="margin-top: 18px"
+                >Выбрать “Под ключ”</a
+              >
+            </div>
+          </div>
+
+          <div class="card accent-block" data-aos="fade-up" data-aos-delay="150">
+            <p style="margin: 0; font-size: 19px">
+              Не обязательно снова проходить весь путь самому. Можно взять только то количество помощи, которое
+              действительно нужно тебе сейчас.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="process">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Как проходит работа</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Как мы работаем</h2>
+
+          <div class="grid-3" style="margin-top: 40px">
+            <div class="card step-card" data-aos="fade-up" data-aos-delay="0">
+              <div class="step-num">1</div>
+              <h4 style="margin-top: 18px">Разбираем твою ситуацию</h4>
+              <p>Смотрим опыт, стек, проекты, цели и текущие сложности в поиске.</p>
+            </div>
+            <div class="card step-card" data-aos="fade-up" data-aos-delay="100">
+              <div class="step-num">2</div>
+              <h4 style="margin-top: 18px">Пересобираем подачу</h4>
+              <p>Создаем или перерабатываем резюме так, чтобы твой опыт считывался сильнее и понятнее для рынка.</p>
+            </div>
+            <div class="card step-card" data-aos="fade-up" data-aos-delay="200">
+              <div class="step-num">3</div>
+              <h4 style="margin-top: 18px">Определяем модель работы</h4>
+              <p>
+                Ты либо выходишь на рынок сам с готовой стратегией, либо идешь с сопровождением, либо передаешь нам
+                большую часть процесса.
+              </p>
+            </div>
+            <div class="card step-card" data-aos="fade-up" data-aos-delay="300">
+              <div class="step-num">4</div>
+              <h4 style="margin-top: 18px">Запускаем поиск</h4>
+              <p>Действуем по понятной модели, а не по принципу “просто откликаться везде подряд”.</p>
+            </div>
+            <div class="card step-card" data-aos="fade-up" data-aos-delay="400">
+              <div class="step-num">5</div>
+              <h4 style="margin-top: 18px">Докручиваем по ходу</h4>
+              <p>Корректируем подачу, логику действий и стратегию, чтобы повышать шанс на приглашения.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Результат</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Что по результату</h2>
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="150">
+            Мы не обещаем невозможного и не говорим, что можем устроить на работу любого человека. Но мы точно знаем:
+            когда у кандидата сильная упаковка, понятное позиционирование и нормальная логика поиска, у него будут
+            собеседования.
+          </p>
+
+          <div class="result-grid" style="margin-top: 40px; position: relative">
+            <div class="card card-accent" data-aos="fade-right">
+              <div class="label" style="color: rgba(255, 255, 255, 0.72)">На Собес</div>
+              <div style="margin-top: 16px; font-size: clamp(30px, 4vw, 46px); line-height: 1.08; font-weight: 900">
+                По нашей статистике клиенты получают от 5 до 15 собеседований в месяц
+              </div>
+              <p style="color: rgba(255, 255, 255, 0.84)">
+                Конкретный результат зависит от опыта, уровня, стека, активности, рынка и выбранного формата работы. Но
+                почти всегда первые изменения начинаются с одного: рынок начинает яснее видеть, кто ты и на какие роли
+                подходишь.
+              </p>
+            </div>
+            <div
+              class="card"
+              style="display: inline; max-height: 150px; background-color: transparent !important"
+              data-aos="fade-left"
+              data-aos-delay="150"
+            >
+              <a
+                class="btn btn-primary"
+                href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                target="_blank"
+                style="margin-top: 24px"
+                >Разобрать мой случай</a
+              >
+            </div>
+            <div
+              class="robot-head"
+              style="position: absolute; bottom: 40px; right: -40px"
+              data-aos="zoom-in"
+              data-aos-delay="300"
+            >
+              <div class="robot-eye left"></div>
+              <div class="robot-eye right"></div>
+            </div>
+            <div
+              class="robot-head"
+              style="position: absolute; bottom: -120px; left: -120px"
+              data-aos="zoom-in"
+              data-aos-delay="400"
+            >
+              <div class="robot-eye left"></div>
+              <div class="robot-eye right"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Кому подойдет</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Кому это подойдет</h2>
+
+          <div class="grid-3" style="margin-top: 40px">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
+              <h4>Junior frontend-разработчикам</h4>
+              <p>
+                Если тяжело пробиться на первые интервью и непонятно, как сильнее подать себя без большого коммерческого
+                опыта.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+              <h4>Middle frontend-разработчикам</h4>
+              <p>Если опыт уже есть, но ответов и приглашений заметно меньше, чем должно быть.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+              <h4>Senior frontend-разработчикам</h4>
+              <p>
+                Если сильный опыт не конвертируется в релевантные интервью и хочется более точного позиционирования.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+              <h4>Тем, кто устал от хаоса поиска</h4>
+              <p>
+                Если не хочется снова тратить месяцы на бессистемные отклики и постоянное ощущение, что ты делаешь
+                что-то не так.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+              <h4>Тем, кто хочет делегировать процесс</h4>
+              <p>
+                Если твое время дороже бесконечной рутины, и тебе нужен не еще один список советов, а реальная помощь
+                руками.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Почему нам доверяют</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Почему frontend-разработчики выбирают нас</h2>
+
+          <div class="grid-2" style="margin-top: 40px">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div class="trust-num">01</div>
+                <h4>Работаем с frontend-рынком, а не “со всеми подряд”</h4>
+              </div>
+              <p>
+                Мы понимаем специфику frontend-профилей и то, как рынок считывает junior, middle и senior-кандидатов.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div class="trust-num">02</div>
+                <h4>Не просто консультируем — делаем руками</h4>
+              </div>
+              <p>
+                Клиент получает не абстрактные рекомендации, а конкретный результат: резюме, подачу и понятную логику
+                действий.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div class="trust-num">03</div>
+                <h4>Работаем не только с документом, но и с воронкой поиска</h4>
+              </div>
+              <p>Одного резюме часто недостаточно. Поэтому мы помогаем выстроить более сильный процесс целиком.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="300">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div class="trust-num">04</div>
+                <h4>Есть несколько уровней участия</h4>
+              </div>
+              <p>Можно взять только упаковку, можно — сопровождение, а можно практически снять с себя процесс.</p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="400">
+              <div style="display: flex; gap: 14px; align-items: center">
+                <div class="trust-num">05</div>
+                <h4>Честно говорим о границах</h4>
+              </div>
+              <p>Мы не обещаем оффер каждому. Мы работаем с тем, что реально повышает вероятность собеседований.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="cases">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">Кейсы и отзывы</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Как это выглядит в реальности</h2>
+
+          <div class="grid-3" style="margin-top: 40px">
+            <div class="card" data-aos="fade-up" data-aos-delay="0">
+              <div class="tag" style="padding: 10px 14px; color: #a21caf; font-size: 12px">Junior frontend</div>
+              <p style="margin-top: 18px">
+                Не понимал, как подавать себя без сильного коммерческого опыта. После переработки резюме и корректировки
+                позиционирования начал получать первые приглашения на интервью.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="100">
+              <div class="tag" style="padding: 10px 14px; color: #a21caf; font-size: 12px">Middle frontend</div>
+              <p style="margin-top: 18px">
+                Опыт был, но рынок почти не реагировал. После пересборки резюме и стратегии поиска выросло количество
+                релевантных ответов, появились собеседования.
+              </p>
+            </div>
+            <div class="card" data-aos="fade-up" data-aos-delay="200">
+              <div class="tag" style="padding: 10px 14px; color: #a21caf; font-size: 12px">Senior frontend</div>
+              <p style="margin-top: 18px">
+                Сильный опыт был подан слишком сухо и не считывался под более сильные роли. После пересборки подачи и
+                акцентов пошли приглашения на более релевантные позиции.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="faq">
+        <div class="container">
+          <div class="eyebrow" data-aos="fade-up">FAQ</div>
+          <h2 class="title-md" data-aos="fade-up" data-aos-delay="100">Частые вопросы</h2>
+
+          <div style="margin-top: 40px; display: grid; gap: 16px">
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="0">
+              <summary>Вы гарантируете собеседования?</summary>
+              <p>
+                Нет. Было бы нечестно обещать это каждому человеку. Но мы делаем всё, что реально влияет на вероятность
+                интервью: усиливаем упаковку, позиционирование и стратегию поиска.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="50">
+              <summary>Вы сами делаете резюме?</summary>
+              <p>
+                Да. Это ключевая часть нашей работы. Мы не просто даем комментарии, а сами пересобираем подачу опыта.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="100">
+              <summary>Чем отличается “Упаковка” от “С сопровождением”?</summary>
+              <p>
+                В “Упаковке” ты получаешь сильное резюме и стратегию, а дальше ведешь поиск самостоятельно. В пакете “С
+                сопровождением” мы остаемся рядом по ходу процесса, помогаем корректировать действия и не даем поиску
+                скатиться в хаос.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="150">
+              <summary>Что значит “Под ключ”?</summary>
+              <p>
+                Это формат, где мы берем на себя большую часть сопровождения процесса. Тебе не нужно самому тащить всю
+                рутину — важно быть на связи и приходить на собеседования.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="200">
+              <summary>Подойдет ли это, если у меня мало опыта?</summary>
+              <p>Да. Особенно если основная проблема в том, что ты не понимаешь, как сильнее подать себя рынку.</p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="250">
+              <summary>Подойдет ли это, если опыт уже сильный?</summary>
+              <p>
+                Да. Даже сильный опыт часто слабо конвертируется в интервью, если он неупакован или плохо считывается
+                работодателем.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="300">
+              <summary>Что я делаю сам в разных пакетах?</summary>
+              <p>
+                В “Упаковке” и “С сопровождением” ты сам откликаешься и ведешь коммуникацию. В “Под ключ” твое участие
+                минимальнее: ты держишь связь с менеджером и приходишь на интервью.
+              </p>
+            </details>
+            <details class="faq-item" data-aos="fade-up" data-aos-delay="350">
+              <summary>Сколько длится сопровождение?</summary>
+              <p>
+                В пакете “С сопровождением” — 4 недели. В формате “Под ключ” условия зависят от выбранного варианта
+                работы.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-final" id="cta-final">
+        <div class="container">
+          <div class="cta-shell" data-aos="zoom-in-up">
+            <div class="cta-grid" style="position: relative">
+              <div data-aos="fade-right" data-aos-delay="100">
+                <h2 class="title-md" style="max-width: 840px">
+                  Не обязательно снова тратить месяцы на поиск, который не дает понятного результата
+                </h2>
+                <p class="muted-white">
+                  Можно просто получить сильное резюме и стратегию. Можно искать работу с нашей поддержкой. А можно
+                  передать нам весь процесс и сосредоточиться только на собеседованиях.
+                </p>
+                <p class="muted-white" style="font-size: 16px; color: #f5d0fe">
+                  Оставь заявку — поможем понять, какой формат даст тебе лучший шанс на интервью
+                </p>
+              </div>
+              <div class="cta-box" data-aos="fade-left" data-aos-delay="200">
+                <a
+                  class="btn btn-primary"
+                  href="https://t.me/fast_frontend_interview_bot?start=landing_ad1"
+                  target="_blank"
+                  style="width: 100%"
+                  >Получить собесы</a
+                >
+                <p class="small-white" style="margin: 16px 0 0">
+                  Без лишней воды — разберем твою ситуацию и предложим подходящий вариант
+                </p>
+              </div>
+              <div
+                class="robot-head"
+                data-aos="zoom-in"
+                data-aos-delay="700"
+                style="position: absolute; top: 0; right: 150px"
+              >
+                <div class="robot-eye left"></div>
+                <div class="robot-eye right"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+      AOS.init({
+        duration: 800,
+        easing: 'ease-out-cubic',
+        once: true,
+        offset: 80
+      })
+    </script>
+  </body>
+</html>
